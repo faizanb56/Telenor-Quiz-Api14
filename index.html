@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Telenor Quiz API14</title>
+<style>
+body{font-family:system-ui,sans-serif;background:#0b1220;color:#e8eefc;margin:0;padding:24px}
+.card{max-width:720px;margin:auto;background:#121c33;border-radius:16px;padding:24px}
+h1{margin:0 0 4px}.sub{color:#9db2d8}
+.q{background:#0e1730;border:1px solid #22345f;border-radius:12px;padding:14px;margin:12px 0}
+.a{color:#3ddc84;font-weight:700}code{background:#0e1730;padding:2px 8px;border-radius:6px}
+</style></head><body><div class="card">
+<h1>Telenor Quiz API14</h1>
+<p class="sub">Daily My Telenor quiz answers · updates 12:30 AM PKT</p>
+<p>API endpoint: <code>/api</code></p>
+<div id="out">Loading…</div>
+</div><script>
+fetch('/api').then(r=>r.json()).then(d=>{
+  if(!d.success){document.getElementById('out').textContent='Error: '+d.error;return}
+  document.getElementById('out').innerHTML =
+    '<p class="sub">'+d.date_label+' · '+d.count+' questions</p>' +
+    d.answers.map(a=>'<div class="q"><b>Q'+a.no+'.</b> '+a.question+
+      '<br><span class="a">Answer: '+a.answer+'</span></div>').join('');
+}).catch(e=>document.getElementById('out').textContent='Error: '+e);
+</script></body></html>

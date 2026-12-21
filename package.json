@@ -1,0 +1,1 @@
+{"description":"Telenor Quiz API — daily My Telenor quiz answers, updated 12:30 AM PKT","engines":{"node":">=18"},"name":"telenor-quiz-api14","private":true,"scripts":{"test":"node test/run.js"},"version":"1.0.0"}
