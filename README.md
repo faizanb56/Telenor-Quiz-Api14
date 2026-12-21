@@ -35,16 +35,27 @@ Response:
 - `vercel.json` cron `30 19 * * *` UTC = **12:30 AM PKT** par `/api` ko hit
   karke cache warm kar deta hai.
 
-## Sources
+## Sources (12)
 
 - telenortodayanswer.com
 - paklivings.pk
 - todaymytelenoranswer.pk
 - telenortodayanswers.pk
+- mytelnoranswertoday.pk
+- telenortodayquiz.com
+- telenorsquiztoday.pk
+- telenorquiz.pk
+- telenorquiztodays.pk
+- teleanswertoday.pk
+- telenortodayanswer.pk
+- todaymyteleanswer.pk
 
-Sirf aaj ki date wale sources use hote hain (agar koi dated ho), har question
-par majority answer chuna jata hai. Option order app mein shuffle ho sakta
-hai — answer text se match karein.
+Sab sources parallel fetch hote hain — koi 1 band ho jaye to API baaki se
+chalti rehti hai, sirf 1 website par depend nahi karti. Sirf aaj ki date
+wale sources use hote hain (agar koi dated ho), har question par majority
+(consensus) answer chuna jata hai, `votes`/`total_sources` ke saath.
+Response mein `sources_checked` har source ka status bhi deta hai.
+Option order app mein shuffle ho sakta hai — answer text se match karein.
 
 ## Deploy (Vercel)
 
