@@ -13,6 +13,6 @@ module.exports = async (req, res) => {
     return res.status(200).json(data);
   } catch (err) {
     res.setHeader("Cache-Control", "no-store");
-    return res.status(502).json({ success: false, error: String(err.message || err) });
+    return res.status(502).json({ error: String(err.message || err) });
   }
 };

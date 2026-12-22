@@ -15,10 +15,10 @@ h1{margin:0 0 4px}.sub{color:#9db2d8}
 <div id="out">Loading…</div>
 </div><script>
 fetch('/api').then(r=>r.json()).then(d=>{
-  if(!d.success){document.getElementById('out').textContent='Error: '+d.error;return}
+  if(!d.answers){document.getElementById('out').textContent='Error: '+(d.error||'no answers');return}
   document.getElementById('out').innerHTML =
-    '<p class="sub">'+d.date_label+' · '+d.count+' questions</p>' +
-    d.answers.map(a=>'<div class="q"><b>Q'+a.no+'.</b> '+a.question+
+    d.answers.map((a,i)=>'<div class="q"><b>Q'+(i+1)+'.</b> '+a.question+
+      '<br>'+a.options.join(' · ')+
       '<br><span class="a">Answer: '+a.answer+'</span></div>').join('');
 }).catch(e=>document.getElementById('out').textContent='Error: '+e);
 </script></body></html>

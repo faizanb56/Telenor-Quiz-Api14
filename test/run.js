@@ -15,6 +15,11 @@ samples.forEach((s, i) => {
 (async () => {
   const data = await getTodayQuiz();
   console.log(JSON.stringify(data, null, 2));
-  if (data.count < 5) throw new Error("5 se kam answers mile: " + data.count);
-  console.log("OK —", data.count, "answers,", data.date_label);
+  // Response mein sirf answers, aur har item mein sirf question/options/answer
+  if (JSON.stringify(Object.keys(data)) !== '["answers"]') throw new Error("extra fields: " + Object.keys(data));
+  for (const a of data.answers)
+    if (JSON.stringify(Object.keys(a)) !== '["question","options","answer"]')
+      throw new Error("extra item fields: " + Object.keys(a));
+  if (data.answers.length < 5) throw new Error("5 se kam answers mile: " + data.answers.length);
+  console.log("OK —", data.answers.length, "answers");
 })().catch((e) => { console.error("FAIL", e); process.exit(1); });

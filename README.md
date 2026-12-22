@@ -11,19 +11,17 @@ GET https://telenorquiz14.vercel.app/api
 
 Response:
 
+Sirf question, options aur answer return hota hai:
+
 ```json
 {
-  "success": true,
-  "date": "2026-12-21",
-  "date_label": "21 December 2026",
-  "timezone": "Asia/Karachi",
-  "updated_at": "...",
-  "next_update": "...",
-  "count": 5,
   "answers": [
-    { "no": 1, "question": "...", "options": ["..."], "answer": "Rubber", "option": "A", "votes": 3, "total_sources": 3 }
-  ],
-  "sources": [ { "name": "telenortodayanswer.com", "dated_today": true, "questions": 5 } ]
+    {
+      "question": "Which object uses a reflective surface to bounce light back?",
+      "options": ["Brick", "Towel", "Notebook", "Mirror"],
+      "answer": "Mirror"
+    }
+  ]
 }
 ```
 
@@ -53,8 +51,7 @@ Response:
 Sab sources parallel fetch hote hain — koi 1 band ho jaye to API baaki se
 chalti rehti hai, sirf 1 website par depend nahi karti. Sirf aaj ki date
 wale sources use hote hain (agar koi dated ho), har question par majority
-(consensus) answer chuna jata hai, `votes`/`total_sources` ke saath.
-Response mein `sources_checked` har source ka status bhi deta hai.
+(consensus) answer chuna jata hai.
 Option order app mein shuffle ho sakta hai — answer text se match karein.
 
 ## Deploy (Vercel)
