@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>API Docs — Telenor Quiz API14</title>
+<meta name="description" content="Telenor Quiz API14 documentation: daily My Telenor quiz questions, options and answers as JSON.">
+<style>
+:root{--bg:#0b1220;--card:#121c33;--panel:#0e1730;--line:#22345f;--text:#e8eefc;--muted:#9db2d8;--green:#3ddc84;--amber:#ffc857}
+*{box-sizing:border-box}body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--text);margin:0;padding:24px;line-height:1.55}
+.wrap{max-width:860px;margin:auto}.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:24px;margin-bottom:16px}
+h1{margin:0 0 4px;font-size:30px}h2{margin:0 0 10px;font-size:21px}h3{margin:18px 0 8px}
+.sub,.muted{color:var(--muted)}a{color:var(--green)}code{background:var(--panel);padding:2px 8px;border-radius:6px;font-size:.92em;word-break:break-all}
+pre{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px;overflow-x:auto;font-size:13px;line-height:1.5}
+pre code{background:none;padding:0}
+table{width:100%;border-collapse:collapse;margin:10px 0}th,td{border:1px solid var(--line);padding:10px;text-align:left;vertical-align:top}th{background:var(--panel)}
+.get{color:#0b1220;background:var(--green);font-weight:800;border-radius:6px;padding:1px 7px;font-size:12px}
+.btn{display:inline-block;background:var(--green);color:#0b1220;font-weight:700;border-radius:10px;padding:9px 16px;text-decoration:none;margin:4px 6px 4px 0;border:0;cursor:pointer;font-size:15px}
+.btn.ghost{background:var(--panel);color:var(--green);border:1px solid var(--line)}
+.ep{border:1px solid var(--line);border-radius:12px;padding:16px;margin:14px 0;background:rgba(14,23,48,.45)}
+.live{white-space:pre-wrap;word-break:break-word;max-height:320px;overflow:auto}
+@media(max-width:640px){body{padding:12px}.card{padding:16px}table{font-size:14px}}
+</style></head><body><div class="wrap">
+
+<div class="card">
+<h1>Telenor Quiz API14 — Docs</h1>
+<p class="sub">Daily My Telenor quiz ke questions, options aur answers — simple JSON mein. Koi API key nahi, koi signup nahi.</p>
+<p>Base URL: <code>https://telenorquiz14.vercel.app</code></p>
+<a class="btn" href="/api">Try /api</a><a class="btn ghost" href="/">Homepage</a>
+<h3>Quick start</h3>
+<pre><code>curl https://telenorquiz14.vercel.app/api</code></pre>
+<pre><code>// JavaScript
+const res = await fetch("https://telenorquiz14.vercel.app/api");
+const data = await res.json();
+console.log(data.answers); // [{question, options, answer}, ...]</code></pre>
+<pre><code># Python
+import requests
+data = requests.get("https://telenorquiz14.vercel.app/api").json()
+print(data["answers"])</code></pre>
+</div>
+
+<div class="card">
+<h2>Endpoints</h2>
+<table>
+<tr><th>Endpoint</th><th>Kya milta hai</th></tr>
+<tr><td><span class="get">GET</span> <code>/api</code></td><td>Sab: question + options + answer</td></tr>
+<tr><td><span class="get">GET</span> <code>/questions</code></td><td>Sirf questions</td></tr>
+<tr><td><span class="get">GET</span> <code>/options</code></td><td>Sirf options</td></tr>
+<tr><td><span class="get">GET</span> <code>/answers</code></td><td>Sirf answers</td></tr>
+<tr><td><span class="get">GET</span> <code>/api2</code></td><td>Question + answer (options nahi)</td></tr>
+<tr><td><span class="get">GET</span> <code>/docs</code></td><td>Ye documentation page</td></tr>
+</table>
+<p class="muted">Sab endpoints par CORS on hai (<code>Access-Control-Allow-Origin: *</code>) — browser, app ya bot, kahin se bhi call kar sakte ho.</p>
+</div>
+
+<div class="card">
+<h2>Examples</h2>
+
+<div class="ep"><h3><span class="get">GET</span> /api — sab kuch</h3>
+<pre><code>GET https://telenorquiz14.vercel.app/api</code></pre>
+<pre><code>{
+  "answers": [
+    {
+      "question": "Which object uses a reflective surface to bounce light back?",
+      "options": ["Brick", "Towel", "Notebook", "Mirror"],
+      "answer": "Mirror"
+    },
+    {
+      "question": "Which hand-held lens makes small print look larger?",
+      "options": ["Torch", "Periscope", "Sunglasses", "Magnifier"],
+      "answer": "Magnifier"
+    }
+  ]
+}</code></pre>
+<button class="btn ghost" onclick="tryLive('/api',this)">Live try karo</button><pre class="live" hidden></pre></div>
+
+<div class="ep"><h3><span class="get">GET</span> /questions — sirf questions</h3>
+<pre><code>GET https://telenorquiz14.vercel.app/questions</code></pre>
+<pre><code>{
+  "questions": [
+    "Which object uses a reflective surface to bounce light back?",
+    "Which hand-held lens makes small print look larger?"
+  ]
+}</code></pre>
+<button class="btn ghost" onclick="tryLive('/questions',this)">Live try karo</button><pre class="live" hidden></pre></div>
+
+<div class="ep"><h3><span class="get">GET</span> /options — sirf options</h3>
+<pre><code>GET https://telenorquiz14.vercel.app/options</code></pre>
+<pre><code>{
+  "options": [
+    ["Brick", "Towel", "Notebook", "Mirror"],
+    ["Torch", "Periscope", "Sunglasses", "Magnifier"]
+  ]
+}</code></pre>
+<button class="btn ghost" onclick="tryLive('/options',this)">Live try karo</button><pre class="live" hidden></pre></div>
+
+<div class="ep"><h3><span class="get">GET</span> /answers — sirf answers</h3>
+<pre><code>GET https://telenorquiz14.vercel.app/answers</code></pre>
+<pre><code>{
+  "answers": ["Mirror", "Magnifier", "Prism", "Rainbow", "Shadow"]
+}</code></pre>
+<button class="btn ghost" onclick="tryLive('/answers',this)">Live try karo</button><pre class="live" hidden></pre></div>
+
+<div class="ep"><h3><span class="get">GET</span> /api2 — question + answer, no options</h3>
+<pre><code>GET https://telenorquiz14.vercel.app/api2</code></pre>
+<pre><code>{
+  "answers": [
+    { "question": "Which object uses a reflective surface to bounce light back?", "answer": "Mirror" },
+    { "question": "Which hand-held lens makes small print look larger?", "answer": "Magnifier" }
+  ]
+}</code></pre>
+<button class="btn ghost" onclick="tryLive('/api2',this)">Live try karo</button><pre class="live" hidden></pre></div>
+</div>
+
+<div class="card">
+<h2>Notes</h2>
+<ul>
+<li><b>Daily update 12:30 AM PKT:</b> quiz midnight PKT reset hota hai; response agli 12:30 AM PKT tak cache rehta hai, uske baad fresh answers aate hain.</li>
+<li><b>Multi-source:</b> answers 12 quiz websites se fetch hokar majority (consensus) vote se verify hote hain — koi 1 site band ho jaye to API baaki se chalti rehti hai.</li>
+<li><b>Option order:</b> My Telenor app mein options shuffle ho sakte hain — hamesha <b>answer text</b> se match karo, A/B/C/D letter se nahi.</li>
+<li><b>Auth:</b> koi API key ya token nahi chahiye. Rate limit bhi nahi, lekin cache ki wajah se baar baar call karne ka faida nahi.</li>
+<li><b>Error:</b> agar saare sources fail ho jayein to <code>502</code> ke saath <code>{"error":"..."}</code> milta hai — thodi der baad dobara try karo.</li>
+</ul>
+<p class="muted">Source code: <a href="https://github.com/faizanb56/Telenor-Quiz-Api14">github.com/faizanb56/Telenor-Quiz-Api14</a></p>
+</div>
+
+</div><script>
+async function tryLive(path,btn){
+  const out=btn.nextElementSibling;out.hidden=false;out.textContent='Loading '+path+' …';
+  try{const r=await fetch(path);const d=await r.json();out.textContent=JSON.stringify(d,null,2);}
+  catch(e){out.textContent='Error: '+e;}
+}
+</script></body></html>

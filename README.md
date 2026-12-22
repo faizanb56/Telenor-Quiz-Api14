@@ -11,6 +11,7 @@ GET https://telenorquiz14.vercel.app/questions  -> sirf questions
 GET https://telenorquiz14.vercel.app/options    -> sirf options
 GET https://telenorquiz14.vercel.app/answers    -> sirf answers
 GET https://telenorquiz14.vercel.app/api2       -> question + answer (no options)
+GET https://telenorquiz14.vercel.app/docs       -> API documentation page (examples ke saath)
 ```
 
 `/questions` -> `{"questions":["...","..."]}` ·
