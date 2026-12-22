@@ -1,4 +1,5 @@
 const { getTodayQuiz, parseQuiz } = require("../lib/quiz");
+const { formatQuiz } = require("../lib/handler");
 
 // Parser unit checks (teen formats)
 const samples = [
@@ -21,5 +22,16 @@ samples.forEach((s, i) => {
     if (JSON.stringify(Object.keys(a)) !== '["question","options","answer"]')
       throw new Error("extra item fields: " + Object.keys(a));
   if (data.answers.length < 5) throw new Error("5 se kam answers mile: " + data.answers.length);
-  console.log("OK —", data.answers.length, "answers");
+  // Endpoint formats check
+  const q = formatQuiz(data, "questions"), o = formatQuiz(data, "options"),
+        a = formatQuiz(data, "answers"), a2 = formatQuiz(data, "api2");
+  if (Object.keys(q).join() !== "questions" || q.questions.length !== data.answers.length || typeof q.questions[0] !== "string") throw new Error("questions format fail");
+  if (Object.keys(o).join() !== "options" || !Array.isArray(o.options[0])) throw new Error("options format fail");
+  if (Object.keys(a).join() !== "answers" || typeof a.answers[0] !== "string") throw new Error("answers format fail");
+  if (Object.keys(a2.answers[0]).join() !== "question,answer") throw new Error("api2 format fail: " + Object.keys(a2.answers[0]));
+  console.log("questions:", JSON.stringify(q));
+  console.log("options:", JSON.stringify(o));
+  console.log("answers-only:", JSON.stringify(a));
+  console.log("api2:", JSON.stringify(a2));
+  console.log("OK —", data.answers.length, "answers, sab endpoint formats theek");
 })().catch((e) => { console.error("FAIL", e); process.exit(1); });

@@ -1,1 +1,10 @@
-{"$schema":"https://openapi.vercel.sh/vercel.json","crons":[{"path":"/api","schedule":"30 19 * * *"}]}
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "rewrites": [
+    { "source": "/questions", "destination": "/api/questions" },
+    { "source": "/options", "destination": "/api/options" },
+    { "source": "/answers", "destination": "/api/answers" },
+    { "source": "/api2", "destination": "/api/api2" }
+  ],
+  "crons": [{ "path": "/api", "schedule": "30 19 * * *" }]
+}

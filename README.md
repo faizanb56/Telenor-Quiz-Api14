@@ -3,11 +3,20 @@
 Daily My Telenor quiz answers API. Doosri Telenor quiz websites se aaj ke
 answers fetch karke consensus (majority vote) se verify karke JSON mein deta hai.
 
-## Endpoint
+## Endpoints
 
 ```
-GET https://telenorquiz14.vercel.app/api
+GET https://telenorquiz14.vercel.app/api        -> question + options + answer (sab)
+GET https://telenorquiz14.vercel.app/questions  -> sirf questions
+GET https://telenorquiz14.vercel.app/options    -> sirf options
+GET https://telenorquiz14.vercel.app/answers    -> sirf answers
+GET https://telenorquiz14.vercel.app/api2       -> question + answer (no options)
 ```
+
+`/questions` -> `{"questions":["...","..."]}` ·
+`/options` -> `{"options":[["Brick","Towel","Notebook","Mirror"]]}` ·
+`/answers` -> `{"answers":["Mirror","Magnifier"]}` ·
+`/api2` -> `{"answers":[{"question":"...","answer":"Mirror"}]}`
 
 Response:
 
